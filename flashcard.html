@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Flashcard Từ vựng — Học trên điện thoại</title>
+  <meta name="description" content="Học Flashcard từ vựng tiếng Anh hàng tuần trên điện thoại với phiên âm IPA, phát âm chuẩn và ví dụ đời sống." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="fc-body">
+  <div class="fc-shell">
+    <!-- TOP BAR -->
+    <div class="fc-topbar">
+      <a href="index.html" class="btn btn-outline btn-sm">← Trang chủ</a>
+      <button id="fc-share-btn" class="btn btn-soft btn-sm">🔗 Copy link ĐT</button>
+    </div>
+
+    <!-- DECK SELECTOR -->
+    <div class="fc-deck-row">
+      <select id="fc-deck-select" class="select" aria-label="Chọn bộ từ vựng"></select>
+      <button id="fc-shuffle-btn" class="btn btn-outline btn-sm" title="Trộn thứ tự thẻ">🔀</button>
+    </div>
+
+    <!-- MODE SWITCHER -->
+    <div class="fc-modes">
+      <button class="fc-mode-btn active" data-mode="cards">🃏 Thẻ lật</button>
+      <button class="fc-mode-btn" data-mode="quiz">⚡ Trắc nghiệm</button>
+      <button class="fc-mode-btn" data-mode="list">📋 Danh sách</button>
+    </div>
+
+    <!-- PROGRESS STATUS -->
+    <div class="fc-status-row">
+      <span id="fc-counter">Thẻ 1 / 16</span>
+      <span id="fc-mastered-info" style="color: var(--emerald);">Đã thuộc: 0</span>
+    </div>
+    <div class="progress-bar" style="margin-top:0; margin-bottom: 10px;">
+      <div id="fc-progress-fill" class="progress-fill" style="width: 0%;"></div>
+    </div>
+
+    <!-- MODE 1: 3D FLASHCARD -->
+    <div id="mode-cards">
+      <div class="fc-stage" id="fc-stage">
+        <div class="fc-card" id="fc-card" role="button" tabindex="0" aria-label="Chạm để lật thẻ từ vựng">
+          <!-- FRONT -->
+          <div class="fc-face fc-face-front">
+            <div class="fc-face-top">
+              <span class="pill pill-blue" id="card-stt">#21</span>
+              <span class="pill pill-emerald" id="card-status-badge" style="display:none;">✓ Đã thuộc</span>
+            </div>
+
+            <div class="fc-word-center">
+              <div class="fc-word" id="card-word">burden</div>
+              <div class="fc-pos-ipa">
+                <span class="pill pill-violet" id="card-pos">(n)</span>
+                <span class="fc-ipa" id="card-ipa">/ˈbɜː.dən/</span>
+              </div>
+              <div class="fc-audio-row">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-speak-normal">🔊 Nghe chuẩn</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-speak-slow">🐢 Nghe chậm</button>
+              </div>
+            </div>
+
+            <div class="fc-tap-hint">👆 Chạm vào thẻ để xem nghĩa &amp; câu ví dụ • Vuốt trái/phải đổi thẻ</div>
+          </div>
+
+          <!-- BACK -->
+          <div class="fc-face fc-face-back">
+            <div class="fc-face-top">
+              <span class="pill pill-blue" id="card-back-word">burden</span>
+              <span class="ipa-text" id="card-back-ipa">/ˈbɜː.dən/</span>
+            </div>
+
+            <div>
+              <div class="fc-meaning-box">
+                <div class="fc-meaning-label">Nghĩa tiếng Việt</div>
+                <div class="fc-meaning" id="card-meaning">gánh nặng</div>
+              </div>
+
+              <div class="fc-example-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <span style="font-size:0.75rem; font-weight:700; color:var(--primary); text-transform:uppercase;">Ví dụ gần gũi trong đời sống</span>
+                  <button type="button" class="btn btn-white btn-sm" id="btn-speak-example" style="min-height:30px; padding:4px 10px;">🔊 Nghe câu</button>
+                </div>
+                <div class="fc-example-en" id="card-example-en"></div>
+                <div class="fc-example-vi" id="card-example-vi"></div>
+              </div>
+            </div>
+
+            <div class="fc-tap-hint">👆 Chạm lại để quay về mặt trước</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEARNING ACTION BUTTONS -->
+      <div class="fc-controls">
+        <button id="btn-mark-review" class="btn btn-amber">🔁 Chưa thuộc (Ôn lại)</button>
+        <button id="btn-mark-known" class="btn btn-emerald">✓ Đã thuộc từ này</button>
+      </div>
+
+      <!-- PREV / NEXT -->
+      <div class="fc-nav-row">
+        <button id="btn-prev" class="btn btn-outline">← Thẻ trước</button>
+        <button id="btn-flip" class="btn btn-soft">🔄 Lật thẻ</button>
+        <button id="btn-next" class="btn btn-primary">Thẻ tiếp →</button>
+      </div>
+    </div>
+
+    <!-- MODE 2: QUICK QUIZ -->
+    <div id="mode-quiz" style="display:none;">
+      <div class="card" style="margin-top:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="pill pill-violet" id="fq-progress">Câu 1 / 10</span>
+          <span class="pill pill-emerald" id="fq-score">Đúng: 0</span>
+        </div>
+        <div style="text-align:center; padding: 10px 0 16px;">
+          <div class="fc-word" id="fq-word" style="font-size:1.75rem; margin-bottom:6px;">word</div>
+          <div class="ipa-text" id="fq-ipa" style="margin-bottom:10px;">/ipa/</div>
+          <button id="fq-speak" class="btn btn-soft btn-sm">🔊 Nghe phát âm</button>
+        </div>
+        <div id="fq-options" style="display:grid; gap:10px;"></div>
+        <div id="fq-feedback" class="quiz-explain" style="margin-top:12px;"></div>
+        <button id="fq-next-btn" class="btn btn-primary" style="width:100%; margin-top:14px; display:none;">Câu tiếp theo →</button>
+      </div>
+    </div>
+
+    <!-- MODE 3: LIST VIEW -->
+    <div id="mode-list" style="display:none; margin-top:8px;">
+      <div id="fc-list-container"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data-vocab.js"></script>
+  <script src="js/flashcard.js"></script>
+</body>
+</html>
