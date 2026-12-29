@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Hub — Ôn tập PTTH Lớp 10 & IELTS 4 Kỹ năng</title>
+  <meta name="description" content="Website tự học Tiếng Anh PTTH Lớp 10 HK1, IELTS 4 kỹ năng Band 3.5-4.0 và Flashcard từ vựng hàng tuần học trên điện thoại." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand" data-tab-link="home">
+        <span class="brand-icon">📘</span>
+        <span>
+          English Hub
+          <span class="brand-sub">Lớp 10 HK1 • IELTS 3.5–4.0 → 5.5</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-tab="home">🏠 Tổng quan</button>
+        <button class="nav-btn" data-tab="vocab">🃏 Flashcard Từ vựng</button>
+        <button class="nav-btn" data-tab="grade10">🏫 PTTH Lớp 10</button>
+        <button class="nav-btn" data-tab="ielts">🎯 IELTS 4 Kỹ năng</button>
+        <button class="nav-btn" data-tab="manage">⚙️ Cập nhật GitHub</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero">
+        <div class="hero-badge">✨ Lộ trình cá nhân hóa • Học mọi lúc trên điện thoại & máy tính</div>
+        <h1>Ôn chắc Tiếng Anh Lớp 10 HK1 &amp; Chinh phục IELTS 4 Kỹ năng</h1>
+        <p>Tổng hợp đầy đủ từ vựng hàng tuần dưới dạng Flashcard có phát âm chuẩn, ngữ pháp trọng tâm học kỳ 1 lớp 10 và bài tập nền tảng Nghe – Nói – Đọc – Viết cho mục tiêu bứt phá từ Band 3.5–4.0.</p>
+        <div class="hero-actions">
+          <a id="hero-latest-deck-btn" href="flashcard.html?deck=2026-12-29" class="btn btn-white">📱 Học Flashcard tuần mới nhất</a>
+          <button class="btn btn-glass" data-tab-jump="grade10">🏫 Ôn ngữ pháp Lớp 10</button>
+          <button class="btn btn-glass" data-tab-jump="ielts">🎯 Luyện IELTS 4 kỹ năng</button>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Tổng số từ vựng</div>
+          <div class="stat-value" id="stat-total-words">65</div>
+          <div class="stat-sub" id="stat-total-decks">3 bộ thẻ hàng tuần</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Từ đã thuộc</div>
+          <div class="stat-value" style="color: var(--emerald);" id="stat-mastered">0</div>
+          <div class="stat-sub" id="stat-mastered-pct">0% hoàn thành</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Kiến thức Lớp 10 HK1</div>
+          <div class="stat-value" style="color: var(--primary);">5 Units</div>
+          <div class="stat-sub">Ngữ pháp + 12 câu luyện tập</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Mục tiêu IELTS</div>
+          <div class="stat-value" style="color: var(--violet);">4.0 → 5.5</div>
+          <div class="stat-sub">Đủ 4 kỹ năng có bài thực hành</div>
+        </div>
+      </div>
+
+      <!-- LATEST FLASHCARD DECKS -->
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🃏 Bộ Flashcard từ vựng hàng tuần</h2>
+          <p class="section-desc">Mỗi bộ từ có đường link riêng để gửi sang điện thoại và mở học ngay trong 1 chạm.</p>
+        </div>
+        <button class="btn btn-soft btn-sm" data-tab-jump="vocab">Xem toàn bộ từ vựng →</button>
+      </div>
+      <div id="home-decks-grid" class="grid-3" style="margin-bottom: 28px;"></div>
+
+      <!-- QUICK LEARNING PATHS -->
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🧭 Gợi ý lịch học 30 phút mỗi ngày</h2>
+          <p class="section-desc">Phù hợp cho học sinh lớp 10 đang xây gốc IELTS từ Band 3.5–4.0.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill pill-blue">10 phút • Sáng hoặc trên xe</span>
+          <h3 class="deck-title">Lật Flashcard trên điện thoại</h3>
+          <p class="deck-meta">Mở link Flashcard tuần mới nhất, nghe phát âm chuẩn + chậm, đọc to câu ví dụ thực tế và đánh dấu từ chưa thuộc.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-emerald">10 phút • Buổi tối</span>
+          <h3 class="deck-title">Chắc gốc Ngữ pháp Lớp 10</h3>
+          <p class="deck-meta">Ôn 1 chuyên đề HK1 (thì cơ bản, câu bị động, câu ghép FANBOYS, V-ing/To-V) và làm trắc nghiệm có giải thích chi tiết.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-violet">10 phút • Xoay vòng 4 kỹ năng</span>
+          <h3 class="deck-title">Luyện IELTS 1 kỹ năng / ngày</h3>
+          <p class="deck-meta">Thứ 2-4: Listening &amp; Reading • Thứ 3-5: Speaking A.R.E có bấm giờ • Thứ 6-7: Writing sửa lỗi câu &amp; viết đoạn ngắn.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VOCAB & FLASHCARDS ==================== -->
+    <section id="tab-vocab" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🃏 Kho Flashcard Từ vựng hàng tuần</h2>
+          <p class="section-desc">Gồm từ tiếng Anh, phiên âm IPA, nghĩa tiếng Việt, ví dụ đời sống và link học trực tiếp trên điện thoại.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="flashcard.html?deck=all" class="btn btn-primary btn-sm">📚 Học tất cả 65 từ</a>
+          <a href="flashcard.html?deck=review" class="btn btn-amber btn-sm">🔥 Ôn từ chưa thuộc (<span id="review-count-badge">0</span>)</a>
+        </div>
+      </div>
+
+      <div id="vocab-decks-grid" class="grid-3" style="margin-bottom: 28px;"></div>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🔎 Tra cứu nhanh toàn bộ từ vựng</h2>
+          <p class="section-desc">Gõ từ tiếng Anh hoặc nghĩa tiếng Việt để tìm nhanh và nghe phát âm.</p>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="vocab-search-input" class="input" style="flex: 2; min-width: 220px;" placeholder="Tìm từ vựng, phiên âm hoặc nghĩa tiếng Việt..." />
+        <select id="vocab-deck-filter" class="select" style="flex: 1; min-width: 190px;">
+          <option value="all">Tất cả các tuần</option>
+        </select>
+      </div>
+
+      <div class="vocab-table-wrap">
+        <table class="vocab-table">
+          <thead>
+            <tr>
+              <th style="width: 54px;">Nghe</th>
+              <th>Từ vựng &amp; Phiên âm</th>
+              <th>Nghĩa tiếng Việt</th>
+              <th>Ví dụ đời sống</th>
+              <th style="width: 110px;">Tuần</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GRADE 10 HK1 ==================== -->
+    <section id="tab-grade10" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🏫 Ôn tập Tiếng Anh PTTH — Lớp 10 (Học kỳ 1)</h2>
+          <p class="section-desc">Hệ thống toàn bộ ngữ pháp trọng tâm từ Unit 1 đến Unit 5 kèm công thức, dấu hiệu nhận biết và bài tập tự chấm.</p>
+        </div>
+      </div>
+
+      <div id="grade10-units-list" style="margin-bottom: 28px;"></div>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">📝 Bài tập trắc nghiệm tổng ôn HK1 Lớp 10</h2>
+          <p class="section-desc">Chọn đáp án để xem giải thích chi tiết ngay lập tức.</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="pill pill-emerald" id="g10-score-pill">Điểm: 0 / 12</span>
+          <button class="btn btn-outline btn-sm" id="g10-reset-quiz">Làm lại</button>
+        </div>
+      </div>
+
+      <div id="grade10-quiz-list"></div>
+    </section>
+
+    <!-- ==================== TAB 4: IELTS 4 SKILLS ==================== -->
+    <section id="tab-ielts" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🎯 Học IELTS 4 Kỹ năng (Nền tảng Band 3.5–4.0 → 5.5)</h2>
+          <p class="section-desc">Tập trung xây gốc vững chắc, thực hành trực tiếp ngay trên web không cần cài phần mềm.</p>
+        </div>
+      </div>
+
+      <div class="subtabs" id="ielts-subtabs">
+        <button class="subtab-btn active" data-skill="roadmap">🗺️ Lộ trình</button>
+        <button class="subtab-btn" data-skill="listening">🎧 Listening</button>
+        <button class="subtab-btn" data-skill="speaking">🗣️ Speaking</button>
+        <button class="subtab-btn" data-skill="reading">📖 Reading</button>
+        <button class="subtab-btn" data-skill="writing">✍️ Writing</button>
+      </div>
+
+      <div id="ielts-roadmap" class="ielts-panel active"></div>
+      <div id="ielts-listening" class="ielts-panel"></div>
+      <div id="ielts-speaking" class="ielts-panel"></div>
+      <div id="ielts-reading" class="ielts-panel"></div>
+      <div id="ielts-writing" class="ielts-panel"></div>
+    </section>
+
+    <!-- ==================== TAB 5: MANAGE / GITHUB UPDATE ==================== -->
+    <section id="tab-manage" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">⚙️ Cập nhật từ vựng hàng tuần lên GitHub</h2>
+          <p class="section-desc">Tạo nhanh bộ Flashcard tuần mới để dán trực tiếp vào file <code>js/data-vocab.js</code> trên GitHub.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <div class="card">
+          <h3 class="deck-title" style="margin-top:0;">1. Nhập thông tin tuần mới</h3>
+          <div style="display:grid; gap:10px; margin-top:12px;">
+            <div>
+              <label class="stat-label" for="gen-id">Mã đường link tuần (VD: 2027-01-05)</label>
+              <input id="gen-id" class="input" placeholder="2027-01-05" />
+            </div>
+            <div>
+              <label class="stat-label" for="gen-title">Tên bộ Flashcard</label>
+              <input id="gen-title" class="input" placeholder="Tuần 05/01 — Unit 6" />
+            </div>
+            <div>
+              <label class="stat-label" for="gen-tag">Nhãn ngắn</label>
+              <input id="gen-tag" class="input" placeholder="Unit 6 • 15 từ" />
+            </div>
+            <div>
+              <label class="stat-label" for="gen-lines">Danh sách từ (mỗi dòng 1 từ, cách nhau bởi dấu <code>|</code>)</label>
+              <textarea id="gen-lines" class="textarea" rows="6" placeholder="Cú pháp: Từ tiếng Anh | /phiên âm/ | (từ loại) | nghĩa tiếng Việt | Ví dụ tiếng Anh | Dịch ví dụ&#10;VD:&#10;achieve | /əˈtʃiːv/ | (v) | đạt được | She worked hard to achieve Band 6.0 in IELTS. | Cô ấy học chăm chỉ để đạt Band 6.0 IELTS."></textarea>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="gen-build-btn">⚡ Tạo mã cập nhật GitHub</button>
+              <button class="btn btn-outline" id="gen-copy-btn">📋 Sao chép mã</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="deck-title" style="margin-top:0;">2. Cách đẩy &amp; cập nhật trên GitHub (2 phút)</h3>
+          <ol style="padding-left: 18px; color: var(--text-secondary); font-size: 0.9rem; display:grid; gap:10px; margin-top:10px;">
+            <li>Tạo kho lưu trữ (Repository) công khai trên <strong>github.com</strong> (ví dụ tên <code>english-hub</code>).</li>
+            <li>Tải toàn bộ các file trong thư mục <code>D:\HỌC TIẾNG ANH\website</code> lên kho GitHub đó.</li>
+            <li>Vào <strong>Settings → Pages → Branch: main (/root) → Save</strong>. Sau ~1 phút bạn sẽ có link website dạng <code>https://ten-cua-ban.github.io/english-hub/</code>.</li>
+            <li><strong>Cập nhật từ vựng hàng tuần:</strong> Mở file <code>js/data-vocab.js</code> ngay trên web GitHub → bấm biểu tượng cây bút ✏️ → dán đoạn mã vừa tạo vào ngay đầu danh sách <code>VOCAB_DECKS</code> → bấm <strong>Commit changes</strong>.</li>
+            <li>Link học trên điện thoại của tuần mới sẽ tự động hoạt động tại: <code>.../flashcard.html?deck=2027-01-05</code>!</li>
+          </ol>
+
+          <div class="tip-box">
+            💡 <strong>Mẹo siêu nhanh:</strong> Mỗi tuần khi có ảnh từ vựng mới lưu trong <code>D:\HỌC TIẾNG ANH\Từ vựng mới</code>, bạn chỉ cần mở lại Antigravity và nhắn <em>"Cập nhật thêm ảnh từ vựng ngày ..."</em> là mình sẽ tự động trích xuất từ, phiên âm, đặt câu ví dụ gần gũi và thêm vào website giúp bạn!
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head" style="margin-bottom:8px;">
+          <h3 class="deck-title" style="margin:0;">Kết quả đoạn mã dán vào <code>js/data-vocab.js</code></h3>
+          <span class="pill pill-blue" id="gen-preview-link">Link dự kiến: flashcard.html?deck=...</span>
+        </div>
+        <pre id="gen-output" class="code-output">// Nhập danh sách từ ở khung bên trái rồi bấm "Tạo mã cập nhật GitHub"...</pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-nav" aria-label="Điều hướng di động">
+    <button class="mobile-nav-btn active" data-tab="home"><span class="m-icon">🏠</span><span>Trang chủ</span></button>
+    <button class="mobile-nav-btn" data-tab="vocab"><span class="m-icon">🃏</span><span>Từ vựng</span></button>
+    <button class="mobile-nav-btn" data-tab="grade10"><span class="m-icon">🏫</span><span>Lớp 10</span></button>
+    <button class="mobile-nav-btn" data-tab="ielts"><span class="m-icon">🎯</span><span>IELTS</span></button>
+    <button class="mobile-nav-btn" data-tab="manage"><span class="m-icon">⚙️</span><span>GitHub</span></button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data-vocab.js"></script>
+  <script src="js/data-grade10.js"></script>
+  <script src="js/data-ielts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
