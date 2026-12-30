@@ -3,6 +3,61 @@
  */
 
 window.IELTS_DATA = {
+  classHomework: [
+    {
+      id: "btvn-2026-12-23",
+      title: "BTVN 23/12 — Bài tập lớp học IELTS hàng tuần",
+      source: "Zalo • Group Ling-Ielts Pre 3A",
+      date: "23/12",
+      items: [
+        {
+          id: "hw-1",
+          text: "1. Học thuộc list từ vựng (ảnh trong nhóm).",
+          note: "Ôn bằng Flashcard trên điện thoại và nghe phát âm IPA mỗi ngày.",
+          actionTab: "vocab",
+          actionLabel: "🃏 Mở Flashcard học ngay"
+        },
+        {
+          id: "hw-2",
+          text: "2. Hoàn thành sách Mindset 1 Workbook: Unit 4 — Phần Reading + Listening.",
+          note: "Làm đầy đủ bài tập Reading và Listening trong sách bài tập Unit 4."
+        },
+        {
+          id: "hw-3",
+          text: "3. Hoàn thành viết đoạn — thêm thẻ con vào Tab HW.",
+          note: "Viết nháp ở mục Bài tập viết (có đếm từ) rồi dán vào thẻ con trong Google Docs HW 3A 23.12.",
+          actionTab: "writing-hw",
+          actionLabel: "📝 Mở mục Bài tập viết",
+          links: [
+            {
+              label: "📄 Mở Google Docs: HW 3A 23.12",
+              url: "https://docs.google.com/document/d/1XntqXmL6xeEF2fnN4kcgW36mDFWR9D8AJNUouShnj1w/edit?usp=drivesdk"
+            }
+          ]
+        },
+        {
+          id: "hw-4",
+          text: "4. Bài nói Shadowing theo mẫu có sẵn.",
+          note: "Nghe audio → Luyện phát âm theo ngữ điệu mẫu → Ghi âm gửi bài vào nhóm Zalo."
+        },
+        {
+          id: "hw-5",
+          text: "5. Làm link nghe Liveworksheets → Sau khi hoàn thành chụp điểm gửi vào nhóm.",
+          note: "Hoàn thành cả 2 đường link bài nghe bên dưới rồi chụp màn hình kết quả nộp vào nhóm.",
+          links: [
+            {
+              label: "🎧 Liveworksheet 5.1",
+              url: "https://www.liveworksheets.com/c?a=c&sr=n&l=eu&i=dztozcz&r=rc&f=dzdxuddt&ms=tc&cd=klrxngzjgkgskngnmxnnzzk&mw=hs"
+            },
+            {
+              label: "🎧 Liveworksheet 5.2",
+              url: "https://www.liveworksheets.com/c?a=c&sr=n&l=vc&i=dztozxt&r=xj&f=dzdxuddt&ms=tf&cd=klykngzjgmzmqngnmxnnzze&mw=hs"
+            }
+          ]
+        }
+      ]
+    }
+  ],
   roadmap: [
     {
       phase: "Giai đoạn 1 (Tuần 1–4)",
