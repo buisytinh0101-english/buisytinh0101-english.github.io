@@ -700,8 +700,19 @@
         </div>
       </div>
 
+      <div class="card" style="margin-bottom:18px; border-color: var(--primary-border); background: var(--primary-soft);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="pill pill-violet">Mới cập nhật tuần này</span>
+            <h3 class="deck-title" style="margin-bottom:2px;">📝 Đã có Bài tập viết Task 2 tuần này (Chủ đề: Stress)</h3>
+            <p class="deck-meta">Có sẵn dàn ý 4 đoạn, từ vựng gợi ý, đồng hồ 40 phút, bộ đếm từ và bài mẫu tham khảo.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="jump-to-writing-hw">Làm bài tập viết ngay →</button>
+        </div>
+      </div>
+
       <div class="card">
-        <span class="pill pill-violet">Thực hành Writing Task 2</span>
+        <span class="pill pill-violet">Thực hành Writing Task 2 cơ bản</span>
         <h3 class="deck-title">${escapeHtml(wrt.task2Template.topic)}</h3>
         <div class="formula-box" style="margin-bottom:14px;">
           <div style="font-weight:700; margin-bottom:6px;">Khung dàn bài 4 đoạn gợi ý:</div>
@@ -717,6 +728,14 @@
       </div>
     `;
 
+    const jumpHwBtn = document.getElementById("jump-to-writing-hw");
+    if (jumpHwBtn) {
+      jumpHwBtn.addEventListener("click", () => {
+        const hwBtn = document.querySelector('#ielts-subtabs .subtab-btn[data-skill="writing-homework"]');
+        if (hwBtn) hwBtn.click();
+      });
+    }
+
     const editor = document.getElementById("writing-editor");
     const counterPill = document.getElementById("word-counter-pill");
     function updateWordCount() {
@@ -728,6 +747,270 @@
     }
     editor.addEventListener("input", updateWordCount);
     updateWordCount();
+
+    // 6. Weekly Writing Homework (Bài tập viết)
+    renderWritingHomework(wrt.weeklyAssignments || []);
+  }
+
+  function renderWritingHomework(assignments) {
+    const container = document.getElementById("ielts-writing-homework");
+    if (!container) return;
+
+    if (!assignments.length) {
+      container.innerHTML = `<div class="card">Chưa có bài tập viết nào.</div>`;
+      return;
+    }
+
+    let selectedIdx = 0;
+    let hwTimerInterval = null;
+    let hwSeconds = (assignments[0].timeMinutes || 40) * 60;
+
+    function renderCurrentAssignment() {
+      clearInterval(hwTimerInterval);
+      hwTimerInterval = null;
+
+      const task = assignments[selectedIdx];
+      hwSeconds = (task.timeMinutes || 40) * 60;
+      const draftKey = `english_hub_hw_draft_${task.id}`;
+      const savedEssay = localStorage.getItem(draftKey) || "";
+
+      const selectorHtml =
+        assignments.length > 1
+          ? `
+            <div style="margin-bottom:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <label class="stat-label" for="hw-task-select" style="margin:0;">Chọn đề bài tập viết:</label>
+              <select id="hw-task-select" class="select" style="max-width:380px;">
+                ${assignments
+                  .map((a, idx) => `<option value="${idx}" ${idx === selectedIdx ? "selected" : ""}>${escapeHtml(a.weekLabel)} — ${escapeHtml(a.taskType)}</option>`)
+                  .join("")}
+              </select>
+            </div>
+          `
+          : "";
+
+      container.innerHTML = `
+        ${selectorHtml}
+
+        <!-- PROMPT HERO CARD -->
+        <div class="card" style="margin-bottom:18px; border-left: 5px solid var(--primary);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span class="pill pill-blue">📅 ${escapeHtml(task.weekLabel)}</span>
+            <span class="pill pill-violet">${escapeHtml(task.taskType)}</span>
+          </div>
+          <h3 style="font-size:1.15rem; font-weight:800; line-height:1.45; color:var(--text); margin-bottom:8px;">
+            ${escapeHtml(task.prompt)}
+          </h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:12px;">
+            <strong>Dịch đề:</strong> ${escapeHtml(task.promptVi)}
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft btn-sm" id="hw-speak-prompt">🔊 Nghe đọc đề bài</button>
+            <span class="pill pill-amber">⏱️ Thời gian chuẩn: ${task.timeMinutes} phút</span>
+            <span class="pill pill-emerald">✍️ Mục tiêu: ${task.minStarterWords}–${task.targetWords}+ từ</span>
+          </div>
+        </div>
+
+        <!-- TIMER BAR -->
+        <div class="timer-box">
+          <div>
+            <div style="font-size:0.8rem; opacity:0.8;">⏱️ Đồng hồ làm bài IELTS Writing Task 2</div>
+            <div class="timer-display" id="hw-timer-display">${String(task.timeMinutes).padStart(2, "0")}:00</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-white btn-sm" id="hw-timer-toggle">▶️ Bắt đầu tính giờ</button>
+            <button type="button" class="btn btn-glass btn-sm" id="hw-timer-reset">↺ Đặt lại ${task.timeMinutes} phút</button>
+          </div>
+        </div>
+
+        <!-- OUTLINE & VOCABULARY -->
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card">
+            <h3 class="deck-title" style="margin-top:0;">🧭 Dàn ý 4 đoạn &amp; Câu mở đầu gợi ý</h3>
+            <div style="display:grid; gap:10px; margin-top:10px;">
+              ${task.outline
+                .map(
+                  (o) => `
+                  <div class="formula-box" style="margin-top:0;">
+                    <div style="font-weight:700; color:var(--primary); font-size:0.9rem;">${escapeHtml(o.part)}</div>
+                    <div style="font-size:0.84rem; color:var(--text-secondary); margin:4px 0;">${escapeHtml(o.guide)}</div>
+                    <div style="font-size:0.84rem; background:#fff; border:1px dashed var(--primary-border); border-radius:8px; padding:7px 10px; color:var(--text);">
+                      <em>Gợi ý:</em> "${escapeHtml(o.starter)}"
+                    </div>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="deck-title" style="margin-top:0;">💡 Từ vựng ghi điểm nên dùng trong bài</h3>
+            <p class="deck-meta" style="margin-bottom:10px;">Kết hợp nhiều từ bạn đã học trong Flashcard hàng tuần — bấm 🔊 để nghe cách đọc.</p>
+            <div style="display:grid; gap:8px;">
+              ${task.vocabSuggestions
+                .map(
+                  (v) => `
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; background:var(--surface-soft); border:1px solid var(--border); border-radius:10px;">
+                    <div>
+                      <div style="font-weight:700; color:var(--primary); font-size:0.88rem;">${escapeHtml(v.en)}</div>
+                      <div style="font-size:0.8rem; color:var(--text-secondary);">${escapeHtml(v.vi)}</div>
+                    </div>
+                    <button type="button" class="btn btn-soft btn-sm hw-vocab-speak" data-word="${escapeHtml(v.en)}" style="min-height:30px; padding:4px 9px;">🔊</button>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+
+        <!-- WRITING WORKSPACE -->
+        <div class="card" style="margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div>
+              <h3 class="deck-title" style="margin:0;">✍️ Khung viết bài của bạn</h3>
+              <div class="stat-sub">Bài viết được tự động lưu trên trình duyệt để bạn có thể viết tiếp bất cứ lúc nào.</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="pill pill-blue" id="hw-word-count">0 / ${task.targetWords} từ</span>
+              <span class="pill pill-violet" id="hw-para-count">0 đoạn</span>
+            </div>
+          </div>
+
+          <textarea id="hw-essay-input" class="textarea" rows="11" placeholder="Bắt đầu viết bài Task 2 của bạn tại đây (nên xuống dòng trống giữa mỗi đoạn)...">${escapeHtml(savedEssay)}</textarea>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="btn btn-primary btn-sm" id="hw-copy-essay">📋 Sao chép bài viết</button>
+            <button type="button" class="btn btn-soft btn-sm" id="hw-toggle-sample">👀 Xem bài mẫu tham khảo</button>
+            <button type="button" class="btn btn-outline btn-sm" id="hw-clear-essay">🗑️ Xóa nháp</button>
+          </div>
+
+          <!-- CHECKLIST -->
+          <div class="formula-box" style="margin-top:14px;">
+            <div style="font-weight:700; margin-bottom:8px;">✅ Checklist tự kiểm tra trước khi nộp bài:</div>
+            <div style="display:grid; gap:6px;">
+              ${task.checklist
+                .map(
+                  (item, ci) => `
+                  <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.86rem; color:var(--text-secondary); cursor:pointer;">
+                    <input type="checkbox" style="margin-top:4px; accent-color:var(--emerald);" id="hw-chk-${ci}" />
+                    <span>${escapeHtml(item)}</span>
+                  </label>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+
+        <!-- SAMPLE ESSAY (HIDDEN BY DEFAULT) -->
+        <div id="hw-sample-card" class="card" style="display:none; background:#fffdf7; border-color:var(--amber-border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div>
+              <span class="pill pill-emerald">Bài mẫu tham khảo • ${escapeHtml(task.sampleBand)}</span>
+              <h3 class="deck-title" style="margin-bottom:0;">Model Answer (Hãy tự viết xong trước khi xem nhé!)</h3>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="hw-speak-sample">🔊 Nghe đọc bài mẫu</button>
+          </div>
+          <div style="font-size:0.94rem; line-height:1.8; color:var(--text); white-space:pre-line; margin-top:10px;">${escapeHtml(task.sampleEssay)}</div>
+        </div>
+      `;
+
+      // Bind selector
+      const sel = document.getElementById("hw-task-select");
+      if (sel) {
+        sel.addEventListener("change", () => {
+          selectedIdx = Number(sel.value);
+          renderCurrentAssignment();
+        });
+      }
+
+      // Audio buttons
+      document.getElementById("hw-speak-prompt").onclick = () => speakEnglish(task.prompt, 0.9);
+      document.getElementById("hw-speak-sample").onclick = () => speakEnglish(task.sampleEssay, 0.9);
+      container.querySelectorAll(".hw-vocab-speak").forEach((b) => {
+        b.addEventListener("click", () => speakEnglish(b.dataset.word, 0.9));
+      });
+
+      // Timer controls
+      const disp = document.getElementById("hw-timer-display");
+      const toggleBtn = document.getElementById("hw-timer-toggle");
+      function updateHwTimer() {
+        const m = String(Math.floor(hwSeconds / 60)).padStart(2, "0");
+        const s = String(hwSeconds % 60).padStart(2, "0");
+        disp.textContent = `${m}:${s}`;
+      }
+      toggleBtn.onclick = () => {
+        if (hwTimerInterval) {
+          clearInterval(hwTimerInterval);
+          hwTimerInterval = null;
+          toggleBtn.textContent = "▶️ Tiếp tục";
+          return;
+        }
+        toggleBtn.textContent = "⏸️ Tạm dừng";
+        hwTimerInterval = setInterval(() => {
+          if (hwSeconds > 0) {
+            hwSeconds--;
+            updateHwTimer();
+          } else {
+            clearInterval(hwTimerInterval);
+            hwTimerInterval = null;
+            toggleBtn.textContent = "▶️ Bắt đầu tính giờ";
+            showToast("⏰ Hết 40 phút! Hãy rà soát lại bài viết theo checklist nhé!");
+          }
+        }, 1000);
+      };
+      document.getElementById("hw-timer-reset").onclick = () => {
+        clearInterval(hwTimerInterval);
+        hwTimerInterval = null;
+        hwSeconds = (task.timeMinutes || 40) * 60;
+        toggleBtn.textContent = "▶️ Bắt đầu tính giờ";
+        updateHwTimer();
+      };
+
+      // Word & paragraph counter
+      const essayInput = document.getElementById("hw-essay-input");
+      const wordPill = document.getElementById("hw-word-count");
+      const paraPill = document.getElementById("hw-para-count");
+      function updateStats() {
+        const raw = essayInput.value.trim();
+        const words = raw ? raw.split(/\s+/).length : 0;
+        const paras = raw ? raw.split(/\n\s*\n+/).filter((p) => p.trim()).length : 0;
+        wordPill.textContent = `${words} / ${task.targetWords} từ`;
+        wordPill.className = words >= task.targetWords ? "pill pill-emerald" : words >= task.minStarterWords ? "pill pill-amber" : "pill pill-blue";
+        paraPill.textContent = `${paras} đoạn`;
+        localStorage.setItem(draftKey, essayInput.value);
+      }
+      essayInput.addEventListener("input", updateStats);
+      updateStats();
+
+      // Copy, sample toggle, clear
+      document.getElementById("hw-copy-essay").onclick = () => {
+        const text = essayInput.value.trim();
+        if (!text) {
+          showToast("Bạn chưa nhập nội dung bài viết!");
+          return;
+        }
+        copyText(text, "📋 Đã sao chép bài viết! Bạn có thể dán gửi giáo viên hoặc gửi mình chấm chữa.");
+      };
+      document.getElementById("hw-toggle-sample").onclick = () => {
+        const card = document.getElementById("hw-sample-card");
+        const isHidden = card.style.display === "none";
+        card.style.display = isHidden ? "block" : "none";
+        document.getElementById("hw-toggle-sample").textContent = isHidden ? "🙈 Ẩn bài mẫu" : "👀 Xem bài mẫu tham khảo";
+        if (isHidden) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+      document.getElementById("hw-clear-essay").onclick = () => {
+        if (!essayInput.value.trim()) return;
+        if (confirm("Bạn có chắc muốn xóa toàn bộ bản nháp bài viết này không?")) {
+          essayInput.value = "";
+          updateStats();
+          showToast("Đã xóa bản nháp bài viết.");
+        }
+      };
+    }
+
+    renderCurrentAssignment();
   }
 
   // ---------- GITHUB DECK GENERATOR ----------
