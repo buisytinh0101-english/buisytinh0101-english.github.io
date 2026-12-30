@@ -5,6 +5,7 @@
 (function () {
   const STORAGE_KEY = "english_hub_mastered_v1";
   const WRITING_DRAFT_KEY = "english_hub_writing_draft_v1";
+  const CLASS_HW_KEY = "english_hub_class_hw_v1";
 
   const decks = window.VOCAB_DECKS || [];
   const grade10 = window.GRADE10_DATA || { units: [], quizzes: [] };
@@ -730,10 +731,7 @@
 
     const jumpHwBtn = document.getElementById("jump-to-writing-hw");
     if (jumpHwBtn) {
-      jumpHwBtn.addEventListener("click", () => {
-        const hwBtn = document.querySelector('#ielts-subtabs .subtab-btn[data-skill="writing-homework"]');
-        if (hwBtn) hwBtn.click();
-      });
+      jumpHwBtn.addEventListener("click", () => switchTab("writing-hw"));
     }
 
     const editor = document.getElementById("writing-editor");
@@ -748,12 +746,140 @@
     editor.addEventListener("input", updateWordCount);
     updateWordCount();
 
-    // 6. Weekly Writing Homework (Bài tập viết)
+    // 6. Dedicated Top-level Writing Homework Tab & Home Banners
     renderWritingHomework(wrt.weeklyAssignments || []);
+    renderClassHomeworkBanner();
+    renderHomeWritingSpotlight(wrt.weeklyAssignments || []);
+  }
+
+  function renderClassHomeworkBanner() {
+    const wrap = document.getElementById("home-class-hw-banner");
+    const hwList = ielts.classHomework || [];
+    if (!wrap || !hwList.length) return;
+
+    const currentHw = hwList[0];
+    let doneMap = {};
+    try {
+      doneMap = JSON.parse(localStorage.getItem(CLASS_HW_KEY) || "{}");
+    } catch {
+      doneMap = {};
+    }
+
+    function paintBanner() {
+      const total = currentHw.items.length;
+      const completed = currentHw.items.filter((it) => doneMap[`${currentHw.id}::${it.id}`]).length;
+      const pct = total ? Math.round((completed / total) * 100) : 0;
+
+      wrap.innerHTML = `
+        <section class="hw-banner" aria-label="Bài tập lớp học IELTS hàng tuần">
+          <div class="hw-banner-head">
+            <div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                <span class="pill pill-amber">📢 ${escapeHtml(currentHw.source)}</span>
+                <span class="pill pill-blue">📅 Cập nhật: ${escapeHtml(currentHw.date)}</span>
+              </div>
+              <h2 style="font-size:1.2rem; font-weight:800; color:var(--text); letter-spacing:-0.01em;">
+                📋 ${escapeHtml(currentHw.title)}
+              </h2>
+              <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:2px;">
+                Tích vào từng mục khi hoàn thành để theo dõi tiến độ BTVN hàng tuần của lớp.
+              </p>
+            </div>
+            <div style="text-align:right;">
+              <span class="pill ${completed === total ? "pill-emerald" : "pill-amber"}" style="font-size:0.82rem;">
+                ${completed === total ? "🎉" : "✅"} ${completed} / ${total} hoàn thành (${pct}%)
+              </span>
+            </div>
+          </div>
+
+          <div class="progress-bar" style="margin-top:0; margin-bottom:12px; height:9px;">
+            <div class="progress-fill" style="width:${pct}%;"></div>
+          </div>
+
+          <div class="hw-banner-list">
+            ${currentHw.items
+              .map((it) => {
+                const key = `${currentHw.id}::${it.id}`;
+                const checked = Boolean(doneMap[key]);
+                const linksHtml = (it.links || [])
+                  .map(
+                    (lk) =>
+                      `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="min-height:34px;">${escapeHtml(lk.label)} ↗</a>`
+                  )
+                  .join("");
+                const tabBtnHtml = it.actionTab
+                  ? `<button type="button" class="btn btn-soft btn-sm hw-jump-tab" data-jump-tab="${escapeHtml(it.actionTab)}" style="min-height:34px;">${escapeHtml(it.actionLabel)}</button>`
+                  : "";
+
+                return `
+                  <div class="hw-task-item ${checked ? "done" : ""}">
+                    <input type="checkbox" class="hw-task-check" data-hw-key="${escapeHtml(key)}" ${checked ? "checked" : ""} aria-label="${escapeHtml(it.text)}" />
+                    <div class="hw-task-body">
+                      <div class="hw-task-text">${escapeHtml(it.text)}</div>
+                      ${it.note ? `<div class="hw-task-sub">${escapeHtml(it.note)}</div>` : ""}
+                      ${linksHtml || tabBtnHtml ? `<div class="hw-task-links">${linksHtml}${tabBtnHtml}</div>` : ""}
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </section>
+      `;
+
+      wrap.querySelectorAll(".hw-task-check").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          doneMap[chk.dataset.hwKey] = chk.checked;
+          localStorage.setItem(CLASS_HW_KEY, JSON.stringify(doneMap));
+          paintBanner();
+          const nowDone = currentHw.items.filter((it) => doneMap[`${currentHw.id}::${it.id}`]).length;
+          if (nowDone === currentHw.items.length) {
+            showToast("🎉 Xuất sắc! Bạn đã hoàn thành tất cả BTVN tuần này!");
+          }
+        });
+      });
+
+      wrap.querySelectorAll(".hw-jump-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.jumpTab));
+      });
+    }
+
+    paintBanner();
+  }
+
+  function renderHomeWritingSpotlight(assignments) {
+    const spot = document.getElementById("home-writing-spotlight");
+    if (!spot || !assignments.length) return;
+
+    const latest = assignments[0];
+    const draftKey = `english_hub_hw_draft_${latest.id}`;
+    const saved = (localStorage.getItem(draftKey) || "").trim();
+    const wordCount = saved ? saved.split(/\s+/).length : 0;
+
+    spot.innerHTML = `
+      <div class="card" style="border-left: 5px solid var(--violet); background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div style="flex:1; min-width:240px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <span class="pill pill-violet">📝 Bài tập viết tuần này</span>
+              <span class="pill pill-blue">${escapeHtml(latest.taskType)}</span>
+              <span class="pill ${wordCount >= latest.targetWords ? "pill-emerald" : "pill-amber"}">Đã viết: ${wordCount} / ${latest.targetWords} từ</span>
+            </div>
+            <h3 style="font-size:1.05rem; font-weight:800; color:var(--text); margin-bottom:4px;">${escapeHtml(latest.prompt)}</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary);">${escapeHtml(latest.promptVi)}</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-self:center;">
+            <button type="button" class="btn btn-primary btn-sm" id="home-open-writing-hw">✍️ Làm bài viết ngay →</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("home-open-writing-hw").addEventListener("click", () => switchTab("writing-hw"));
   }
 
   function renderWritingHomework(assignments) {
-    const container = document.getElementById("ielts-writing-homework");
+    const container = document.getElementById("writing-homework-root");
     if (!container) return;
 
     if (!assignments.length) {
@@ -980,6 +1106,7 @@
         wordPill.className = words >= task.targetWords ? "pill pill-emerald" : words >= task.minStarterWords ? "pill pill-amber" : "pill pill-blue";
         paraPill.textContent = `${paras} đoạn`;
         localStorage.setItem(draftKey, essayInput.value);
+        renderHomeWritingSpotlight(assignments);
       }
       essayInput.addEventListener("input", updateStats);
       updateStats();
