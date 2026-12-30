@@ -167,6 +167,61 @@ window.IELTS_DATA = {
         "Đoạn 3 — Thân bài 2 (Lý do 2): Secondly, students can practice listening and pronunciation anytime... (Ví dụ: video, ứng dụng)",
         "Đoạn 4 — Kết bài (1–2 câu): In conclusion, using smartphones wisely brings substantial benefits to English learners."
       ]
-    }
+    },
+    weeklyAssignments: [
+      {
+        id: "2026-12-30-stress",
+        weekLabel: "Bài tập tuần này (30/12/2026)",
+        taskType: "IELTS Writing Task 2 • Causes & Solutions",
+        targetWords: 250,
+        minStarterWords: 180,
+        timeMinutes: 40,
+        prompt: "Stress is becoming a major problem in modern society. What are the causes of stress, and how can it be reduced?",
+        promptVi: "Căng thẳng (stress) đang trở thành một vấn đề lớn trong xã hội hiện đại. Nguyên nhân gây ra căng thẳng là gì và làm thế nào để giảm bớt nó?",
+        outline: [
+          {
+            part: "Đoạn 1 — Mở bài (Introduction • 2 câu)",
+            guide: "Câu 1: Viết lại đề bài bằng từ khác (paraphrase). Câu 2: Nêu rõ bài viết sẽ trình bày nguyên nhân và giải pháp.",
+            starter: "Nowadays, stress has become a serious issue in modern life. This essay will discuss the main causes of this problem and suggest some practical solutions to reduce it."
+          },
+          {
+            part: "Đoạn 2 — Thân bài 1: Nguyên nhân (Causes • 4–5 câu)",
+            guide: "Nêu 2 nguyên nhân rõ ràng (1. Áp lực học tập/công việc nặng nề; 2. Lo âu tài chính hoặc dùng mạng xã hội quá nhiều) + thêm 1 ví dụ ngắn.",
+            starter: "There are two main reasons why many people suffer from stress today. First, heavy workloads at school or work create an overwhelming burden... Second, spending too much time on social media..."
+          },
+          {
+            part: "Đoạn 3 — Thân bài 2: Giải pháp (Solutions • 4–5 câu)",
+            guide: "Nêu 2 giải pháp tương ứng (1. Cá nhân tập thể dục, ngủ đủ giấc, quản lý thời gian; 2. Gia đình và nhà trường lắng nghe, giảm áp lực).",
+            starter: "However, several effective steps can be taken to deal with stress. On a personal level, people should exercise regularly and get enough sleep... In addition, schools and families should..."
+          },
+          {
+            part: "Đoạn 4 — Kết bài (Conclusion • 1–2 câu)",
+            guide: "Tóm tắt ngắn gọn lại nguyên nhân chính và giải pháp (KHÔNG thêm ý mới ở kết bài).",
+            starter: "In conclusion, although work pressure and modern habits cause high levels of anxiety, stress can be significantly reduced through healthy lifestyles and strong support from family and schools."
+          }
+        ],
+        vocabSuggestions: [
+          { en: "suffer from stress", vi: "chịu đựng sự căng thẳng (từ vựng tuần 17/12)" },
+          { en: "deal with pressure", vi: "đối phó với áp lực (từ vựng tuần 17/12)" },
+          { en: "overwhelming burden", vi: "gánh nặng quá sức (từ vựng tuần 29/12)" },
+          { en: "anxiety", vi: "sự lo âu, lo lắng (từ vựng tuần 09/12)" },
+          { en: "practical solution", vi: "giải pháp thực tế (từ vựng tuần 17/12)" },
+          { en: "get rid of bad habits", vi: "loại bỏ thói quen xấu (từ vựng tuần 29/12)" },
+          { en: "heavy workload", vi: "khối lượng công việc/bài tập nặng" },
+          { en: "work-life balance", vi: "cân bằng giữa học tập/công việc và cuộc sống" },
+          { en: "mental health", vi: "sức khỏe tinh thần" },
+          { en: "negative consequence", vi: "hậu quả tiêu cực (từ vựng tuần 09/12)" }
+        ],
+        checklist: [
+          "Đã chia bài thành 4 đoạn rõ ràng (Mở bài – Nguyên nhân – Giải pháp – Kết bài).",
+          "Đã trả lời đủ cả 2 câu hỏi của đề: Causes (Nguyên nhân) và Solutions (Cách giảm bớt).",
+          "Mỗi câu đều có đầy đủ Chủ ngữ + Động từ (không thiếu am/is/are trước tính từ).",
+          "Không nối 2 câu độc lập chỉ bằng dấu phẩy (có dùng and, but, so, because, however...).",
+          "Độ dài đạt mục tiêu luyện tập (ít nhất 180 từ cho Band 4.5–5.0, tốt nhất từ 250 từ trở lên)."
+        ],
+        sampleBand: "Band 5.5–6.0 (dễ học theo, khoảng 255 từ)",
+        sampleEssay: "Nowadays, stress has become a major problem for many people in modern society. This essay will look at the main causes of stress and suggest some practical ways to reduce it.\n\nThere are two primary reasons why people suffer from high levels of stress today. Firstly, heavy workloads at school and work create an overwhelming burden. For example, many high school students have to prepare for difficult exams while attending extra classes, which leaves them little time to rest. Secondly, modern lifestyle habits also increase anxiety. People often spend too many hours on smartphones and social media, leading to poor sleep and constant comparison with others.\n\nFortunately, there are effective solutions to deal with this problem. On an individual level, people should build healthy daily routines. Doing regular exercise, getting enough sleep, and listening to relaxing music are simple ways to get rid of negative feelings. Moreover, managing time wisely helps prevent work from piling up. On a wider level, schools and employers should support mental health by reducing unnecessary pressure and encouraging open communication. When students feel comfortable sharing their worries with parents or teachers, their stress decreases noticeably.\n\nIn conclusion, heavy pressure from study or work and unhealthy digital habits are the main causes of stress in modern life. However, this issue can be reduced if individuals take better care of their health and receive practical support from their families, schools, and workplaces."
+      }
+    ]
   }
 };
