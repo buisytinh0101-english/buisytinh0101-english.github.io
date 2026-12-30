@@ -25,6 +25,7 @@
       <nav class="desktop-nav" aria-label="Điều hướng chính">
         <button class="nav-btn active" data-tab="home">🏠 Tổng quan</button>
         <button class="nav-btn" data-tab="vocab">🃏 Flashcard Từ vựng</button>
+        <button class="nav-btn" data-tab="writing-hw">📝 Bài tập viết</button>
         <button class="nav-btn" data-tab="grade10">🏫 PTTH Lớp 10</button>
         <button class="nav-btn" data-tab="ielts">🎯 IELTS 4 Kỹ năng</button>
         <button class="nav-btn" data-tab="manage">⚙️ Cập nhật GitHub</button>
@@ -41,10 +42,14 @@
         <p>Tổng hợp đầy đủ từ vựng hàng tuần dưới dạng Flashcard có phát âm chuẩn, ngữ pháp trọng tâm học kỳ 1 lớp 10 và bài tập nền tảng Nghe – Nói – Đọc – Viết cho mục tiêu bứt phá từ Band 3.5–4.0.</p>
         <div class="hero-actions">
           <a id="hero-latest-deck-btn" href="flashcard.html?deck=2026-12-29" class="btn btn-white">📱 Học Flashcard tuần mới nhất</a>
+          <button class="btn btn-glass" data-tab-jump="writing-hw">📝 Bài tập viết tuần này</button>
           <button class="btn btn-glass" data-tab-jump="grade10">🏫 Ôn ngữ pháp Lớp 10</button>
           <button class="btn btn-glass" data-tab-jump="ielts">🎯 Luyện IELTS 4 kỹ năng</button>
         </div>
       </div>
+
+      <!-- WEEKLY CLASS HOMEWORK BANNER (ZALO: Ling-Ielts Pre 3A) -->
+      <div id="home-class-hw-banner"></div>
 
       <!-- STATS -->
       <div class="stats-grid">
@@ -70,14 +75,18 @@
         </div>
       </div>
 
-      <!-- LATEST FLASHCARD DECKS -->
+      <!-- LATEST FLASHCARD DECKS & WRITING HOMEWORK SIDE BY SIDE -->
       <div class="section-head">
         <div>
-          <h2 class="section-title">🃏 Bộ Flashcard từ vựng hàng tuần</h2>
-          <p class="section-desc">Mỗi bộ từ có đường link riêng để gửi sang điện thoại và mở học ngay trong 1 chạm.</p>
+          <h2 class="section-title">🃏 Flashcard Từ vựng &amp; 📝 Bài tập viết</h2>
+          <p class="section-desc">Truy cập nhanh bộ thẻ từ vựng học trên điện thoại và bài tập viết Task 2 tuần này.</p>
         </div>
-        <button class="btn btn-soft btn-sm" data-tab-jump="vocab">Xem toàn bộ từ vựng →</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-soft btn-sm" data-tab-jump="vocab">Kho từ vựng →</button>
+          <button class="btn btn-primary btn-sm" data-tab-jump="writing-hw">Mở Bài tập viết →</button>
+        </div>
       </div>
+      <div id="home-writing-spotlight" style="margin-bottom: 18px;"></div>
       <div id="home-decks-grid" class="grid-3" style="margin-bottom: 28px;"></div>
 
       <!-- QUICK LEARNING PATHS -->
@@ -151,6 +160,17 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 2B: WRITING HOMEWORK ==================== -->
+    <section id="tab-writing-hw" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">📝 Bài tập viết IELTS hàng tuần</h2>
+          <p class="section-desc">Đề viết Task 2 kèm dàn ý 4 đoạn, từ vựng gợi ý, đồng hồ 40 phút, bộ đếm từ và bài mẫu tham khảo.</p>
+        </div>
+      </div>
+      <div id="writing-homework-root"></div>
+    </section>
+
     <!-- ==================== TAB 3: GRADE 10 HK1 ==================== -->
     <section id="tab-grade10" class="tab-panel">
       <div class="section-head">
@@ -191,7 +211,6 @@
         <button class="subtab-btn" data-skill="speaking">🗣️ Speaking</button>
         <button class="subtab-btn" data-skill="reading">📖 Reading</button>
         <button class="subtab-btn" data-skill="writing">✍️ Writing</button>
-        <button class="subtab-btn" data-skill="writing-homework">📝 Bài tập viết</button>
       </div>
 
       <div id="ielts-roadmap" class="ielts-panel active"></div>
@@ -199,7 +218,6 @@
       <div id="ielts-speaking" class="ielts-panel"></div>
       <div id="ielts-reading" class="ielts-panel"></div>
       <div id="ielts-writing" class="ielts-panel"></div>
-      <div id="ielts-writing-homework" class="ielts-panel"></div>
     </section>
 
     <!-- ==================== TAB 5: MANAGE / GITHUB UPDATE ==================== -->
@@ -268,6 +286,7 @@
   <nav class="mobile-nav" aria-label="Điều hướng di động">
     <button class="mobile-nav-btn active" data-tab="home"><span class="m-icon">🏠</span><span>Trang chủ</span></button>
     <button class="mobile-nav-btn" data-tab="vocab"><span class="m-icon">🃏</span><span>Từ vựng</span></button>
+    <button class="mobile-nav-btn" data-tab="writing-hw"><span class="m-icon">📝</span><span>Bài viết</span></button>
     <button class="mobile-nav-btn" data-tab="grade10"><span class="m-icon">🏫</span><span>Lớp 10</span></button>
     <button class="mobile-nav-btn" data-tab="ielts"><span class="m-icon">🎯</span><span>IELTS</span></button>
     <button class="mobile-nav-btn" data-tab="manage"><span class="m-icon">⚙️</span><span>GitHub</span></button>
