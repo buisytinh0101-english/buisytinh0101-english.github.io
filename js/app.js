@@ -151,6 +151,9 @@
     document.getElementById("stat-mastered").textContent = masteredCount;
     document.getElementById("stat-mastered-pct").textContent = `${pct}% hoàn thành`;
 
+    const allBadge = document.getElementById("all-words-count-badge");
+    if (allBadge) allBadge.textContent = totalWords;
+
     const reviewBadge = document.getElementById("review-count-badge");
     if (reviewBadge) reviewBadge.textContent = reviewCount;
 
