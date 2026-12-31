@@ -5,8 +5,61 @@
 window.IELTS_DATA = {
   classHomework: [
     {
+      id: "btvn-2026-12-30",
+      title: "BTVN 30/12 — Bài tập lớp học IELTS hàng tuần",
+      source: "Zalo • Group Ling-Ielts Pre 3A",
+      date: "30/12",
+      items: [
+        {
+          id: "hw-1",
+          text: "1. Học thuộc list từ vựng (ảnh trong nhóm).",
+          note: "Ôn bằng Flashcard trên điện thoại và nghe phát âm IPA mỗi ngày.",
+          actionTab: "vocab",
+          actionLabel: "🃏 Mở Flashcard học ngay"
+        },
+        {
+          id: "hw-2",
+          text: "2. Hoàn thành sách Mindset 1 Workbook: Bổ sung Unit 4 Listening + Unit 5 — Phần Vocabulary + Grammar.",
+          note: "Hoàn thiện phần nghe Unit 4 và phần Từ vựng + Ngữ pháp của Unit 5 trong sách Workbook."
+        },
+        {
+          id: "hw-3",
+          text: "3. Hoàn thành viết đoạn — thêm thẻ con vào Tab HW (Task 2: Job satisfaction vs. Job security).",
+          note: "Viết nháp ở mục Bài tập viết (có sẵn dàn ý & bộ đếm từ) rồi thêm thẻ con dán vào Tab HW trong Google Docs 3A - 30 Dec.",
+          actionTab: "writing-hw",
+          actionLabel: "📝 Mở mục Bài tập viết",
+          links: [
+            {
+              label: "📄 Mở Google Docs: 3A - 30 Dec",
+              url: "https://docs.google.com/document/d/1frUZv9MFymlsKmD7EbfwcnRKM_EKL5rPWlExNYHVCxU/edit?usp=drivesdk"
+            }
+          ]
+        },
+        {
+          id: "hw-4",
+          text: "4. Bài nói Shadowing theo mẫu có sẵn.",
+          note: "Nghe audio → Luyện phát âm theo ngữ điệu mẫu → Ghi âm gửi bài vào nhóm Zalo."
+        },
+        {
+          id: "hw-5",
+          text: "5. Làm link nghe Liveworksheets → Sau khi hoàn thành chụp điểm gửi vào nhóm.",
+          note: "Hoàn thành cả 2 đường link bài nghe bên dưới rồi chụp ảnh điểm nộp vào nhóm Zalo.",
+          links: [
+            {
+              label: "🎧 Liveworksheet 5.1",
+              url: "https://www.liveworksheets.com/es/c?a=c&sr=n&l=jf&i=dztouzn&r=jn&f=dzdxudtz&ms=tu&cd=klqengzjxglqlngnmxnzgzx&mw=hs"
+            },
+            {
+              label: "🎧 Liveworksheet 5.2",
+              url: "https://www.liveworksheets.com/c?a=c&sr=n&l=fh&i=dztotdf&r=iv&f=dzdxudtz&ms=ct&cd=klewngzjzneoyngnmxnzgkz&mw=hs"
+            }
+          ]
+        }
+      ]
+    },
+    {
       id: "btvn-2026-12-23",
-      title: "BTVN 23/12 — Bài tập lớp học IELTS hàng tuần",
+      title: "BTVN 23/12 — Bài tập lớp học IELTS (Tuần trước)",
       source: "Zalo • Group Ling-Ielts Pre 3A",
       date: "23/12",
       items: [
@@ -225,12 +278,69 @@ window.IELTS_DATA = {
     },
     weeklyAssignments: [
       {
-        id: "2026-12-30-stress",
+        id: "2026-12-30-job-satisfaction",
         weekLabel: "Bài tập tuần này (30/12/2026)",
+        taskType: "IELTS Writing Task 2 • Discuss Both Views & Opinion",
+        targetWords: 250,
+        minStarterWords: 180,
+        timeMinutes: 40,
+        docLabel: "3A - 30 Dec (Tab HW)",
+        docUrl: "https://docs.google.com/document/d/1frUZv9MFymlsKmD7EbfwcnRKM_EKL5rPWlExNYHVCxU/edit?usp=drivesdk",
+        prompt: "Some people argue job satisfaction is more important than job security. Others believe a permanent job is more important. Discuss both views and give your own opinion.",
+        promptVi: "Một số người cho rằng sự hài lòng trong công việc quan trọng hơn sự ổn định công việc. Những người khác lại tin rằng một công việc lâu dài, ổn định quan trọng hơn. Hãy thảo luận cả hai quan điểm và đưa ra ý kiến của riêng bạn.",
+        outline: [
+          {
+            part: "Đoạn 1 — Mở bài (Introduction • 2 câu)",
+            guide: "Câu 1: Viết lại đề bài bằng từ khác (paraphrase). Câu 2: Nêu rõ quan điểm cá nhân (ưu tiên hài lòng, ưu tiên ổn định, hoặc cả hai nhưng nghiêng về một bên).",
+            starter: "Some people believe that enjoying one's occupation is more essential than having a stable position, while others think that a permanent job matters more. In my opinion, although job satisfaction is valuable, job security plays a more important role in modern life."
+          },
+          {
+            part: "Đoạn 2 — Thân bài 1: Quan điểm 1 — Job satisfaction (4–5 câu)",
+            guide: "Lý do 1: Yêu thích công việc tạo động lực (motivation) và giúp làm việc hiệu quả hơn, giảm stress. Lý do 2: Có cơ hội phát triển chuyên môn (expertise) và sáng tạo.",
+            starter: "There are several reasons why some people consider job satisfaction to be more important. First, when employees enjoy their daily work, they have stronger motivation and suffer less from stress... Second, working in a field they love encourages them to improve their expertise..."
+          },
+          {
+            part: "Đoạn 3 — Thân bài 2: Quan điểm 2 — Permanent job / Job security (4–5 câu)",
+            guide: "Lý do 1: Công việc ổn định đảm bảo thu nhập đều đặn, tránh gánh nặng tài chính (financial burden) và lo âu (anxiety). Lý do 2: Giúp người lao động dễ dàng chăm lo gia đình và lên kế hoạch tương lai.",
+            starter: "However, others might argue that having a permanent job is a better choice. One of the main reasons is that a stable income helps workers pay for daily living costs and avoid financial anxiety... Moreover, job security allows families to plan for the future..."
+          },
+          {
+            part: "Đoạn 4 — Kết bài (Conclusion • 1–2 câu)",
+            guide: "Tóm lại hai quan điểm và khẳng định lại ý kiến cá nhân theo đúng mẫu trên lớp (In conclusion, while some may think that..., I believe that... since...).",
+            starter: "In conclusion, while some may think that happiness at work is the top priority, I believe that a permanent job is more important since financial stability is the foundation for a peaceful life."
+          }
+        ],
+        vocabSuggestions: [
+          { en: "job satisfaction", vi: "sự hài lòng trong công việc" },
+          { en: "job security / permanent job", vi: "sự ổn định công việc / công việc lâu dài" },
+          { en: "motivation", vi: "động lực làm việc (từ vựng tuần 17/12)" },
+          { en: "occupation", vi: "nghề nghiệp (từ vựng tuần 17/12)" },
+          { en: "financial burden", vi: "gánh nặng tài chính (từ vựng tuần 29/12)" },
+          { en: "anxiety", vi: "sự lo âu (từ vựng tuần 09/12)" },
+          { en: "guarantee a stable income", vi: "bảo đảm thu nhập ổn định (từ vựng tuần 17/12)" },
+          { en: "expertise", vi: "chuyên môn (từ vựng tuần 29/12)" },
+          { en: "suffer from stress", vi: "chịu đựng căng thẳng (từ vựng tuần 17/12)" },
+          { en: "practical choice", vi: "lựa chọn thực tế (từ vựng tuần 17/12)" }
+        ],
+        checklist: [
+          "KHÔNG dùng viết tắt (viết đầy đủ do not, cannot, it is thay vì don't, can't, it's).",
+          "KHÔNG dùng đại từ 'you' (dùng people, workers, employees, individuals).",
+          "Đã thảo luận đủ CẢ HAI quan điểm (Body 1: Job satisfaction • Body 2: Permanent job) và nêu rõ ý kiến cá nhân.",
+          "Mỗi câu có đủ Chủ ngữ + Động từ, không nối 2 câu độc lập bằng dấu phẩy.",
+          "Hoàn thành xong hãy sao chép bài viết và thêm thẻ con vào Tab HW trong Google Docs 3A - 30 Dec."
+        ],
+        sampleBand: "Band 5.5–6.0 (chuẩn quy tắc không viết tắt, không dùng 'you' • ~260 từ)",
+        sampleEssay: "Some people believe that feeling happy with one's occupation is more important than having a stable position, while others think that a permanent job is a better choice. In my opinion, although job satisfaction is very meaningful, job security is more important because it protects people from financial pressure.\n\nThere are several reasons why many individuals value job satisfaction more. First, when workers genuinely enjoy what they do every day, they have strong motivation and perform better at work. As a result, they are less likely to suffer from stress or feel bored with their daily routine. Second, loving a job encourages employees to develop their expertise and bring new ideas to their company. For example, teachers or designers who feel passionate about their field often achieve outstanding results and feel proud of their careers.\n\nHowever, others might argue that a permanent job is a more practical priority. One main reason is that job security guarantees a stable monthly salary, which helps workers pay for essential expenses such as food, housing, and education. Without a steady income, individuals may face a heavy financial burden and constant anxiety about losing their jobs. Moreover, having a long-term position allows people to save money and plan confidently for their family's future.\n\nIn conclusion, while some may think that job satisfaction should come first, I believe that a permanent job is more important since financial stability is necessary before people can truly enjoy their work and life."
+      },
+      {
+        id: "2026-12-23-stress",
+        weekLabel: "Tuần trước (23/12/2026)",
         taskType: "IELTS Writing Task 2 • Causes & Solutions",
         targetWords: 250,
         minStarterWords: 180,
         timeMinutes: 40,
+        docLabel: "HW 3A 23.12",
+        docUrl: "https://docs.google.com/document/d/1XntqXmL6xeEF2fnN4kcgW36mDFWR9D8AJNUouShnj1w/edit?usp=drivesdk",
         prompt: "Stress is becoming a major problem in modern society. What are the causes of stress, and how can it be reduced?",
         promptVi: "Căng thẳng (stress) đang trở thành một vấn đề lớn trong xã hội hiện đại. Nguyên nhân gây ra căng thẳng là gì và làm thế nào để giảm bớt nó?",
         outline: [
