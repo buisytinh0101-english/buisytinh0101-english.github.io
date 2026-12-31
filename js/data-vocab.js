@@ -11,6 +11,196 @@
 
 window.VOCAB_DECKS = [
   {
+    id: "2026-12-30",
+    title: "Tuần 30/12 — Unit 6",
+    date: "30/12/2026",
+    sourceImage: "Ngày 30.12.jpg",
+    tag: "Unit 6 • STT 1–20",
+    description: "20 từ vựng mới Unit 6 về nghề nghiệp, đời sống, tâm lý và thói quen hàng ngày — bổ trợ trực tiếp cho bài viết IELTS tuần 30/12.",
+    words: [
+      {
+        stt: 1,
+        word: "Continent",
+        ipa: "/ˈkɒn.tɪ.nənt/",
+        pos: "(n)",
+        meaning: "lục địa",
+        example: "Asia is the largest continent in the world, and Vietnam is located in Southeast Asia.",
+        exampleVi: "Châu Á là lục địa lớn nhất thế giới, và Việt Nam nằm ở khu vực Đông Nam Á."
+      },
+      {
+        stt: 2,
+        word: "Dedication",
+        ipa: "/ˌded.ɪˈkeɪ.ʃən/",
+        pos: "(n)",
+        meaning: "sự cống hiến",
+        example: "Her daily dedication to practicing English helped her raise her IELTS score quickly.",
+        exampleVi: "Sự cống hiến (chăm chỉ bền bỉ) mỗi ngày cho việc luyện tiếng Anh đã giúp cô ấy nâng điểm IELTS nhanh chóng."
+      },
+      {
+        stt: 3,
+        word: "Reflect",
+        ipa: "/rɪˈflekt/",
+        pos: "(v)",
+        meaning: "phản chiếu, phản ánh",
+        example: "Your test results often reflect how carefully you review your lessons at home.",
+        exampleVi: "Kết quả bài kiểm tra của bạn thường phản ánh việc bạn ôn bài ở nhà cẩn thận đến mức nào."
+      },
+      {
+        stt: 4,
+        word: "Briefly",
+        ipa: "/ˈbriːf.li/",
+        pos: "(adv)",
+        meaning: "ngắn gọn, tóm tắt",
+        example: "Please explain your main idea briefly before giving detailed examples.",
+        exampleVi: "Hãy giải thích ý chính của bạn một cách ngắn gọn trước khi đưa ra các ví dụ chi tiết."
+      },
+      {
+        stt: 5,
+        word: "Directly",
+        ipa: "/daɪˈrekt.li/",
+        pos: "(adv)",
+        meaning: "trực tiếp",
+        example: "If you have any questions about homework, you can message the teacher directly.",
+        exampleVi: "Nếu bạn có câu hỏi nào về bài tập về nhà, bạn có thể nhắn tin trực tiếp cho cô giáo."
+      },
+      {
+        stt: 6,
+        word: "Promote",
+        ipa: "/prəˈməʊt/",
+        pos: "(v)",
+        meaning: "thăng chức, khuyến khích",
+        example: "Our school holds sports events to promote a healthy lifestyle among students.",
+        exampleVi: "Trường chúng tôi tổ chức các sự kiện thể thao để khuyến khích lối sống lành mạnh trong học sinh."
+      },
+      {
+        stt: 7,
+        word: "Amateur >< Professional",
+        ipa: "/ˈæm.ə.tər/ >< /prəˈfeʃ.ən.əl/",
+        pos: "(adj)",
+        meaning: "nghiệp dư >< chuyên nghiệp",
+        example: "He started as an amateur football player at school before becoming a professional athlete.",
+        exampleVi: "Anh ấy bắt đầu là một cầu thủ bóng đá nghiệp dư ở trường trước khi trở thành vận động viên chuyên nghiệp."
+      },
+      {
+        stt: 8,
+        word: "Amusing",
+        ipa: "/əˈmjuː.zɪŋ/",
+        pos: "(adj)",
+        meaning: "vui, thú vị",
+        example: "My friend told an amusing story that made the whole class laugh during break time.",
+        exampleVi: "Bạn tôi kể một câu chuyện vui khiến cả lớp bật cười trong giờ ra chơi."
+      },
+      {
+        stt: 9,
+        word: "Path",
+        ipa: "/pɑːθ/",
+        pos: "(n)",
+        meaning: "con đường",
+        example: "Choosing a clear career path after high school is an important decision for teenagers.",
+        exampleVi: "Chọn một con đường sự nghiệp rõ ràng sau cấp 3 là một quyết định quan trọng đối với thanh thiếu niên."
+      },
+      {
+        stt: 10,
+        word: "Pattern",
+        ipa: "/ˈpæt.ən/",
+        pos: "(n)",
+        meaning: "khuôn mẫu, mẫu hình",
+        example: "Staying up late to use phones can break your healthy sleep pattern.",
+        exampleVi: "Thức khuya dùng điện thoại có thể phá vỡ nhịp sinh học (khuôn mẫu giấc ngủ) lành mạnh của bạn."
+      },
+      {
+        stt: 11,
+        word: "Insecurity",
+        ipa: "/ˌɪn.sɪˈkjʊə.rə.ti/",
+        pos: "(n)",
+        meaning: "sự bất an, không an toàn",
+        example: "Job insecurity makes many workers worry about paying their monthly bills.",
+        exampleVi: "Sự bất ổn trong công việc khiến nhiều người lao động lo lắng về việc trả các hóa đơn hàng tháng."
+      },
+      {
+        stt: 12,
+        word: "Toddler",
+        ipa: "/ˈtɒd.lər/",
+        pos: "(n)",
+        meaning: "trẻ mới biết đi",
+        example: "My little cousin is a two-year-old toddler who loves playing with colorful blocks.",
+        exampleVi: "Em họ nhỏ của tôi là một bé mới biết đi hai tuổi rất thích chơi xếp hình nhiều màu sắc."
+      },
+      {
+        stt: 13,
+        word: "Get fed up",
+        ipa: "/ɡet fed ʌp/",
+        pos: "(v phrase)",
+        meaning: "phát chán, ngán ngẩm",
+        example: "I get fed up with sitting in heavy traffic every rainy afternoon.",
+        exampleVi: "Tôi phát chán với việc ngồi kẹt trong dòng xe đông đúc mỗi buổi chiều mưa."
+      },
+      {
+        stt: 14,
+        word: "Nursery",
+        ipa: "/ˈnɜː.sər.i/",
+        pos: "(n)",
+        meaning: "trường mẫu giáo",
+        example: "My aunt drops her daughter off at the local nursery before going to work.",
+        exampleVi: "Cô tôi đưa con gái đến trường mẫu giáo gần nhà trước khi đi làm."
+      },
+      {
+        stt: 15,
+        word: "Seek out",
+        ipa: "/siːk aʊt/",
+        pos: "(v)",
+        meaning: "tìm kiếm",
+        example: "Good students actively seek out extra listening practice outside the classroom.",
+        exampleVi: "Những học sinh chăm chỉ luôn chủ động tìm kiếm thêm bài luyện nghe ngoài lớp học."
+      },
+      {
+        stt: 16,
+        word: "Conventional",
+        ipa: "/kənˈven.ʃən.əl/",
+        pos: "(adj)",
+        meaning: "truyền thống, thông thường",
+        example: "Many parents still prefer conventional classroom learning over online courses.",
+        exampleVi: "Nhiều phụ huynh vẫn thích cách học truyền thống trên lớp hơn các khóa học trực tuyến."
+      },
+      {
+        stt: 17,
+        word: "Psychologist",
+        ipa: "/saɪˈkɒl.ə.dʒɪst/",
+        pos: "(n)",
+        meaning: "nhà tâm lý học",
+        example: "A school psychologist can give helpful advice to students who suffer from exam stress.",
+        exampleVi: "Nhà tâm lý học đường có thể đưa ra lời khuyên hữu ích cho học sinh chịu áp lực thi cử."
+      },
+      {
+        stt: 18,
+        word: "Argue",
+        ipa: "/ˈɑːɡ.juː/",
+        pos: "(v)",
+        meaning: "tranh luận",
+        example: "Some people argue that job satisfaction is more important than a high salary.",
+        exampleVi: "Một số người tranh luận (cho rằng) sự hài lòng trong công việc quan trọng hơn mức lương cao."
+      },
+      {
+        stt: 19,
+        word: "Novelty",
+        ipa: "/ˈnɒv.əl.ti/",
+        pos: "(n)",
+        meaning: "sự mới lạ",
+        example: "Tourists love visiting night markets to enjoy the novelty of local street food.",
+        exampleVi: "Du khách thích đi chợ đêm để tận hưởng sự mới lạ của ẩm thực đường phố địa phương."
+      },
+      {
+        stt: 20,
+        word: "Desire",
+        ipa: "/dɪˈzaɪər/",
+        pos: "(n)",
+        meaning: "sự khao khát, mong muốn",
+        example: "She has a strong desire to study abroad after finishing high school.",
+        exampleVi: "Cô ấy có mong muốn mạnh mẽ được đi du học sau khi học xong cấp 3."
+      }
+    ]
+  },
+  {
     id: "2026-12-29",
     title: "Tuần 29/12 — Unit 5 (Phần 2)",
     date: "29/12/2026",
