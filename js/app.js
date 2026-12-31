@@ -705,7 +705,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <div>
             <span class="pill pill-violet">Mới cập nhật tuần này</span>
-            <h3 class="deck-title" style="margin-bottom:2px;">📝 Đã có Bài tập viết Task 2 tuần này (Chủ đề: Stress)</h3>
+            <h3 class="deck-title" style="margin-bottom:2px;">📝 ${(wrt.weeklyAssignments && wrt.weeklyAssignments[0]) ? escapeHtml(wrt.weeklyAssignments[0].weekLabel + " — " + wrt.weeklyAssignments[0].taskType) : "Bài tập viết Task 2 tuần này"}</h3>
             <p class="deck-meta">Có sẵn dàn ý 4 đoạn, từ vựng gợi ý, đồng hồ 40 phút, bộ đếm từ và bài mẫu tham khảo.</p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="jump-to-writing-hw">Làm bài tập viết ngay →</button>
@@ -757,7 +757,7 @@
     const hwList = ielts.classHomework || [];
     if (!wrap || !hwList.length) return;
 
-    const currentHw = hwList[0];
+    let selectedHwIdx = 0;
     let doneMap = {};
     try {
       doneMap = JSON.parse(localStorage.getItem(CLASS_HW_KEY) || "{}");
@@ -766,15 +766,23 @@
     }
 
     function paintBanner() {
+      const currentHw = hwList[selectedHwIdx];
       const total = currentHw.items.length;
       const completed = currentHw.items.filter((it) => doneMap[`${currentHw.id}::${it.id}`]).length;
       const pct = total ? Math.round((completed / total) * 100) : 0;
+
+      const weekSelectHtml =
+        hwList.length > 1
+          ? `<select id="class-hw-week-select" class="select" style="width:auto; min-width:170px; padding:6px 10px; font-size:0.82rem; font-weight:600;">
+              ${hwList.map((h, i) => `<option value="${i}" ${i === selectedHwIdx ? "selected" : ""}>📅 BTVN ${escapeHtml(h.date)}${i === 0 ? " (Mới nhất)" : ""}</option>`).join("")}
+             </select>`
+          : "";
 
       wrap.innerHTML = `
         <section class="hw-banner" aria-label="Bài tập lớp học IELTS hàng tuần">
           <div class="hw-banner-head">
             <div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; align-items:center;">
                 <span class="pill pill-amber">📢 ${escapeHtml(currentHw.source)}</span>
                 <span class="pill pill-blue">📅 Cập nhật: ${escapeHtml(currentHw.date)}</span>
               </div>
@@ -785,7 +793,8 @@
                 Tích vào từng mục khi hoàn thành để theo dõi tiến độ BTVN hàng tuần của lớp.
               </p>
             </div>
-            <div style="text-align:right;">
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+              ${weekSelectHtml}
               <span class="pill ${completed === total ? "pill-emerald" : "pill-amber"}" style="font-size:0.82rem;">
                 ${completed === total ? "🎉" : "✅"} ${completed} / ${total} hoàn thành (${pct}%)
               </span>
@@ -827,13 +836,22 @@
         </section>
       `;
 
+      const weekSel = document.getElementById("class-hw-week-select");
+      if (weekSel) {
+        weekSel.addEventListener("change", () => {
+          selectedHwIdx = Number(weekSel.value);
+          paintBanner();
+        });
+      }
+
       wrap.querySelectorAll(".hw-task-check").forEach((chk) => {
         chk.addEventListener("change", () => {
           doneMap[chk.dataset.hwKey] = chk.checked;
           localStorage.setItem(CLASS_HW_KEY, JSON.stringify(doneMap));
           paintBanner();
-          const nowDone = currentHw.items.filter((it) => doneMap[`${currentHw.id}::${it.id}`]).length;
-          if (nowDone === currentHw.items.length) {
+          const activeHw = hwList[selectedHwIdx];
+          const nowDone = activeHw.items.filter((it) => doneMap[`${activeHw.id}::${it.id}`]).length;
+          if (nowDone === activeHw.items.length) {
             showToast("🎉 Xuất sắc! Bạn đã hoàn thành tất cả BTVN tuần này!");
           }
         });
@@ -929,8 +947,9 @@
           <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:12px;">
             <strong>Dịch đề:</strong> ${escapeHtml(task.promptVi)}
           </p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button type="button" class="btn btn-soft btn-sm" id="hw-speak-prompt">🔊 Nghe đọc đề bài</button>
+            ${task.docUrl ? `<a href="${escapeHtml(task.docUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">📄 Mở Google Docs nộp bài (${escapeHtml(task.docLabel || "Tab HW")}) ↗</a>` : ""}
             <span class="pill pill-amber">⏱️ Thời gian chuẩn: ${task.timeMinutes} phút</span>
             <span class="pill pill-emerald">✍️ Mục tiêu: ${task.minStarterWords}–${task.targetWords}+ từ</span>
           </div>
